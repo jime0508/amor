@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 💖</title>
+
+<style>
+body {
+  background: linear-gradient(#ffd6e7, #fff0f5);
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+/* 💖 recuadro blanco */
+.contenido {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  position: relative;
+  z-index: 2;
+}
+
+h1 { color: #ff4d88; font-size: 32px; }
+
+button {
+  background: #ff4d88;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  margin: 8px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.hidden { display: none; }
+
+img {
+  width: 250px;
+  border-radius: 15px;
+  margin-top: 10px;
+}
+
+.fraseFoto {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #ff4d88;
+}
+
+/* 💓 corazones atrás */
+.corazon {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: caer linear infinite;
+  z-index: 1;
+}
+
+@keyframes caer {
+  to { transform: translateY(100vh); }
+}
+
+/* 💘 corazones volteables */
+.flip {
+  width: 100px;
+  height: 100px;
+  display: inline-block;
+  margin: 10px;
+  perspective: 1000px;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+}
+
+.flip-front {
+  background: #ff4d88;
+  color: white;
+  font-size: 30px;
+}
+
+.flip-back {
+  background: white;
+  color: #ff4d88;
+  transform: rotateY(180deg);
+  font-size: 14px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="contenido">
+
+<h1>💖 1 mes contigo, Yeshua 💖</h1>
+
+<p>No queríamos hacer algo grande…</p>
+<p>pero tampoco quería que este día pasara desapercibido.</p>
+
+<h3 id="contador"></h3>
+
+<button onclick="playMusic()">
+<p>
+🎵 Reproducir nuestra canción mientras vez tu regalo  
+</p>
+<audio controls autoplay>
+  <source src="./cancion.mp3" type="audio/mpeg">
+</audio>
+</button>
+
+<!-- 💌 mensajes -->
+
+<button onclick="mostrar('msg1')">💌 Toca aquí</button>
+
+<p id="msg1" class="hidden">
+holiii si ya se muchas cartas pero esta es la original con algunos arreglitos <3
+No sé ni cómo empezar, porque lo que siento por ti es tan grande que a veces las palabras se quedan cortas. Solo sé que desde que llegaste a mi vida, algo en mí cambió… como si todo tuviera más sentido.
+
+Te amo de una forma que no es solo bonita, sino profunda. De esas que se sienten en el pecho, que te hacen sonreír sin razón y pensar en alguien incluso cuando intentas distraerte. Me imagino una vida a tu lado… y no es perfecta, pero sí real, llena de momentos simples que contigo se volverían todo.
+
+Me imagino riendo contigo por cualquier tontería, apoyándonos en los días difíciles, creciendo juntos, cumpliendo sueños… y también inventando nuevos. Me imagino caminando a tu lado sin tener miedo, sabiendo que eres tú con quien quiero estar.
+
+No sé qué vaya a pasar en el futuro, pero sí sé lo que siento ahora, y es tan fuerte que no lo puedo ignorar. Eres alguien muy especial para mí, alguien que llegó sin aviso y se quedó en mi corazón.
+
+Si algún día dudas de lo que significas para mí, recuerda esto: te amo más de lo que a veces puedo explicar, y en mis pensamientos siempre hay un “nosotros”.
+
+Con todo mi corazón,
+Jim 💌💕
+</p>
+
+<button onclick="mostrar('msg2')">🥺 Otro más</button>
+
+<p id="msg2" class="hidden">
+Me encanta cómo eres y cómo me haces sentir,gracias por aguantarme este mes se que soy un poquis complicada  💖
+</p>
+
+<!-- 📸 FOTO -->
+
+<button onclick="mostrar('foto')">📸 Ver nosotros</button>
+
+<div id="foto" class="hidden">
+  <p>tu y yo unos pequeñes gatos 💓</p>
+  <img src="tu-foto.jpg">
+  <p class="fraseFoto">✨ todos los días contigo parecen un sueño ✨</p>
+</div>
+
+<!-- 💘 corazones interactivos -->
+
+<h3>💓 Toca los corazones 💓</h3>
+
+<div class="flip">
+  <div class="flip-inner">
+    <div class="flip-front">💖</div>
+    <div class="flip-back">Me encantas 🥺</div>
+  </div>
+</div>
+
+<div class="flip">
+  <div class="flip-inner">
+    <div class="flip-front">💖</div>
+    <div class="flip-back">Amo estar contigo 💕</div>
+  </div>
+</div>
+
+<div class="flip">
+  <div class="flip-inner">
+    <div class="flip-front">💖</div>
+    <div class="flip-back">Me haces feliz 💗</div>
+  </div>
+</div>
+
+<!-- 🎮 juegos -->
+
+<button onclick="mostrar('juego1')">🎮 Jueguito</button>
+
+<div id="juego1" class="hidden">
+  <p>¿Cuánto crees que te amo? 💖</p>
+  <button onclick="mostrar('final')">Mucho</button>
+  <button onclick="mostrar('final')">Demasiado</button>
+  <button onclick="mostrar('final')">Infinito</button>
+</div>
+
+<p id="final" class="hidden">
+💘 Te amo más de lo que imaginaba 💘
+</p>
+
+<button onclick="mostrar('juego2')">💞 Juego extra</button>
+
+<div id="juego2" class="hidden">
+  <p>¿Quién me gusta? 😳</p>
+  <button onclick="error()">Otro</button>
+  <button onclick="ganar2()">Yeshua</button>
+</div>
+
+<p id="resultado2" class="hidden">💗 Siempre tú 💗</p>
+
+<button onclick="mostrar('juego3')">💓 Otro jueguito</button>
+
+<div id="juego3" class="hidden">
+  <p>Encuentra el corazón correcto 💖</p>
+  <button onclick="error()">💔</button>
+  <button onclick="ganar3()">💖</button>
+  <button onclick="error()">💔</button>
+</div>
+
+<p id="resultado3" class="hidden">🥹💘 elegiste el correcto</p>
+
+<!-- 💝 final -->
+
+<button onclick="sorpresa()">💝 Última sorpresa</button>
+
+<div id="sorpresa" class="hidden">
+  <p>Gracias por este mes tan bonito… 💕</p>
+  <h2 id="fraseFinal" style="display:none; color:#ff4d88;">
+  ✨ me encanta estar contigo ✨
+  </h2>
+</div>
+
+</div>
+
+<script>
+// 🎵 música
+function playMusic() {
+  document.getElementById("ytplayer").src += "&autoplay=1";
+}
+
+// mostrar
+function mostrar(id) {
+  document.getElementById(id).style.display = "block";
+}
+
+// juegos
+function ganar2() {
+  document.getElementById("resultado2").style.display = "block";
+}
+function ganar3() {
+  document.getElementById("resultado3").style.display = "block";
+}
+function error() {
+  alert("😡 nop jaja intenta otra vez");
+}
+
+// final
+function sorpresa() {
+  document.getElementById("sorpresa").style.display = "block";
+  setTimeout(() => {
+    document.getElementById("fraseFinal").style.display = "block";
+  }, 2000);
+}
+
+// contador
+const inicio = new Date("2026-02-28");
+
+function actualizarContador() {
+  const ahora = new Date();
+  const dias = Math.floor((ahora - inicio) / (1000*60*60*24));
+  document.getElementById("contador").innerText =
+  "💞 " + dias + " días contigo 💖";
+}
+
+setInterval(actualizarContador, 1000);
+actualizarContador();
+
+// corazones
+function crearCorazon() {
+  const c = document.createElement("div");
+  c.classList.add("corazon");
+  c.innerText = "💖";
+  c.style.left = Math.random() * 100 + "vw";
+  c.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 8000);
+}
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
+
+
+
+
